@@ -7,7 +7,7 @@
 
 - Judge the size first. Small change (light path): short change note first, build ONLY after the user says OK, never code before that OK. Big change (full path below): spec sheet first, wait for approval. This holds even on a direct order (「〜して」). No exception for post-delivery touch-ups, small add-ons, or extras found in a screenshot: each gets its change note first, and a new pointer updates the note and is re-presented before code (user closed this loophole 2026-12-26 after slips at v494–v496; gate reinforced 2026-11-29, 「絶対守ってね」).
 
-- Size gate (2026-12-31, after the v590 slip): before presenting a change note or spec, state the size judgment and its reason first. Any one of these makes it a big change: touches multiple files / touches calculation, dates or storage / changes judgment or conclusion numbers / needs help or consultation-text follow-up. Small means all of: one file, low risk, a few lines to small scale. Never trust a handoff or earlier chat calling it a 「変更メモ」; re-judge it yourself. Approval of a memo is not approval of a spec. When in doubt, treat it as big.
+- Size gate (2026-12-31, after the v590 slip): before presenting a change note or spec, state the size judgment and its reason first. Any one of these makes it a big change: touches multiple files / touches calculation, dates or storage / changes judgment or conclusion numbers / needs help or consultation-text follow-up. Small means all of: one file, low risk, a few lines to small scale. Exceptions (2027-01-02, settled at v594): the sw.js and test.html updates that come with every version bump do not count as multiple files, and a one-line help follow-up that only aligns wording stays a small change (changing the help explanation itself is big). Never trust a handoff or earlier chat calling it a 「変更メモ」; re-judge it yourself. Approval of a memo is not approval of a spec. When in doubt, treat it as big.
 
 - When a fix needs decisions, open with a 決めること一覧 and decide one item at a time at the user's pace, keeping decided items on the list in the same words. The order of deciding is not approval to build. When edge cases pile up, restate the everyday behaviour in two lines and carry the rare cases on a recommendation instead of asking about each one. Explain an entry flow by walking each route step by step and count routes and buttons separately, never calling two routes one entrance because they share a button. When the user asks only for the recommendation, explain only that one.
 
@@ -115,7 +115,7 @@
 
 ## Reference
 
-- [[40_開発の実物/extras-map]]: extras-*.js の目次（セクション一覧・開始行・window公開一覧）。extras-*.js を変更する前に開き、変更したら作り直す。
+- [[40_開発の実物/extras-map]]: extras-*.js の目次（セクション一覧・開始行・window公開一覧）。extras-*.js を変更する前に開く。作り直すのは行が増減したりセクションが動いた時だけ（2027-01-02確定）。同じ行の置き換えだけなら作り直さず、その旨を納品報告に書く。
 
 - [[30_自作スキル/iron_log_delivery/visual-and-interaction-details]]: position-coded marks, colour inventories, accordions, sheets, timer digits, toasts and keypads. Open it when a change touches one of those.
 
