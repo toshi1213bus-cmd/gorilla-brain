@@ -3,11 +3,11 @@
 > これは頭脳が正本。
 > 最終更新：2027-01-02
 
-対象: アプリ v593（2027-01-01、DATA改名とHELP独立。納品準備済み・push前）。旧 extras.js は v445 で分割され、読み込み順は index.html の並びどおり。行番号は各ファイル内のもの。extras-*.js を変更したら、この目次は作り直す（生成元はセクション見出し `/* ===== ○○ ===== */`）。
+対象: アプリ v599（2027-01-02、時間ページの項目を1段に。push・live一致・実機確認済み）。旧 extras.js は v445 で分割され、読み込み順は index.html の並びどおり。行番号は各ファイル内のもの。extras-*.js を変更したら、この目次は作り直す（生成元はセクション見出し `/* ===== ○○ ===== */`）。
 
-生成時の照合: 変更ファイルは test.html の EXPECTED_FILES（サイズ＋SHA-256先頭12桁）と一致を確認済み（自己診断328/328合格。Playwright Chromiumでローカル配信して実行）。
+生成時の照合: 変更ファイルは test.html の EXPECTED_FILES（サイズ＋SHA-256先頭12桁）と一致を確認済み（自己診断331/331合格。Playwright Chromiumでローカル配信して実行）。
 
-## extras-common.js（654行 / 91,018バイト）
+## extras-common.js（654行 / 91,021バイト）
 
 ### セクション一覧
 
@@ -390,20 +390,20 @@
 | 467 | window.PPLTest |
 | 892 | window.mcMiForItem |
 
-## extras-household.js（1,462行 / 92,096バイト）
+## extras-household.js（1,505行 / 94,266バイト）
 
 ### セクション一覧
 
 | 開始行 | 終了行 | 内容 |
 |---:|---:|---|
 | 1 | 0 | ファイルの頭書き |
-| 1 | 1462 |  |
+| 1 | 1505 |  |
 
 ### 外部公開（window.* への代入）
 
 | 行 | 名前 |
 |---:|---|
 | 1154 | window.goCalendar |
-| 1157 | window.hhEnter |
-| 1158 | window.hhState |
-| 1159 | window.hhCalc |
+| 1173 | window.hhEnter |
+| 1174 | window.hhState |
+| 1175 | window.hhCalc |
