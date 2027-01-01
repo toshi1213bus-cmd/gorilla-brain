@@ -390,20 +390,20 @@
 | 467 | window.PPLTest |
 | 892 | window.mcMiForItem |
 
-## extras-household.js（846行 / 56,630バイト）
+## extras-household.js（1,462行 / 92,096バイト）
 
 ### セクション一覧
 
 | 開始行 | 終了行 | 内容 |
 |---:|---:|---|
 | 1 | 0 | ファイルの頭書き |
-| 1 | 846 |  |
+| 1 | 1462 |  |
 
 ### 外部公開（window.* への代入）
 
 | 行 | 名前 |
 |---:|---|
-| 673 | window.goCalendar |
-| 676 | window.hhEnter |
-| 677 | window.hhState |
-| 678 | window.hhCalc |
+| 1154 | window.goCalendar |
+| 1157 | window.hhEnter |
+| 1158 | window.hhState |
+| 1159 | window.hhCalc |
