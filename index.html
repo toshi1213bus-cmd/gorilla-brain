@@ -199,7 +199,14 @@ function openFile(path,push=true){
   const main=document.getElementById("main");
   let head="";
   if(path==="00_入口.md"){
-    head='<div class="now"><b>現在地：v593</b>（2027-01-01）<br>push・live一致・実機確認済み<div class="sub">未確認：v568 A/B Full Body分割で、Aを記録した翌日にBが提示される流れ</div></div>';
+    const dm=f.text.match(/## 現在地（([^）]+)）/);
+    const vm=f.text.match(/現在のバージョン：(v[0-9]+)。([^（\n]+)/);
+    const um=f.text.match(/- 未確認：([^\n]+)/);
+    if(dm&&vm){
+      head='<div class="now"><b>現在地：'+esc(vm[1])+'</b>（'+esc(dm[1])+'）<br>'+esc(vm[2].trim())
+        +(um?'<div class="sub">未確認：'+esc(um[1].replace(/。$/,""))+'</div>':"")
+        +'</div>';
+    }
   }
   const body=f.path.endsWith(".sh")
     ? "<pre><code>"+esc(f.text)+"</code></pre>"
