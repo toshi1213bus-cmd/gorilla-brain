@@ -1,6 +1,9 @@
 # Iron-log delivery
 
-## Follow the loop-development rules (開発の最重要ルール, agreed 2026-11-29; full text in the user's Space of the same name)
+> これは頭脳が正本。
+> 最終更新：2027-01-02
+
+## Follow the loop-development rules ([[10_スペース/開発の最重要ルール]], agreed 2026-11-29)
 
 - Judge the size first. Small change (light path): short change note first, build ONLY after the user says OK, never code before that OK. Big change (full path below): spec sheet first, wait for approval. This holds even on a direct order (「〜して」). No exception for post-delivery touch-ups, small add-ons, or extras found in a screenshot: each gets its change note first, and a new pointer updates the note and is re-presented before code (user closed this loophole 2026-12-26 after slips at v494–v496; gate reinforced 2026-11-29, 「絶対守ってね」).
 
@@ -16,11 +19,7 @@
 
 - Phase 3 (before delivery, reported with it): review as a strict reviewer — (1) syntax and references: unclosed brackets, undefined variables or functions, ID/class mismatches between files; (2) no breakage of the spec's untouchable features or saved data (IndexedDB and any remaining localStorage); (3) edge cases: empty data, zero, no input, rapid repeated taps must not error out; (4) every completion condition met, no missing code. Report which items were verified automatically and which go to the user as device checks. Fix problems before delivering, not after.
 
-- AI team: read `~/workspace/ai-team/OPERATION.md` before calling any seat; it is canonical for seats, signals (「会議して」「情報収集して」 and per-seat calls), which seats join automatically, call formats and the audit column, as seats change. Standing rules: auto-inclusion for BIG changes only (2026-11-29, 「大きい変更だけ自動で入れる」), small changes get NO automatic calls, free models only, one call per AI per task, no retries or self-initiated model switching, stop and report on 429/503, never send personal or record data, state what was sent in the spec or delivery report. Fact-check every claim against the real code, show what was adopted and what was not, fix only verified real bugs and report misreadings as misreadings. No majority vote; the final judgment is Muse's, and the final decision stays the user's.
-
-- Search the rendering layer for every user-visible word you change, list each place the old word appears, and verify the change against a screenshot of the rendered page, not only the judgement function or terms you already know.
-
-- Since v264 test.html carries EXPECTED_FILES (size + first 12 hex of SHA-256) for the main files (index.html, app-core.js, foods-data.js, the extras-*.js files (eight from the v445 split, plus extras-household.js since v569; extras.js itself deleted), theme.css, bg.css, sw.js) plus APP_VER matching the sw.js cache version. EVERY delivery updates entries for touched files and APP_VER and includes test.html, or a correct version fails the diagnostic. bg.css (about 1.9MB) is checked from device cache only; the rest are fetched and hashed.
+- AI team: read [[40_開発の実物/OPERATION]] before calling any seat; it is canonical for seats, signals (「会議して」「情報収集して」 and per-seat calls), which seats join automatically, call formats and the audit column, as seats change. Standing rules: auto-inclusion for BIG changes only (2026-11-29, 「大きい変更だけ自動で入れる」), small changes get NO automatic calls, free models only, one call per AI per task, no retries or self-initiated model switching, stop and report on 429/503, never send personal or record data, state what was sent in the spec or delivery report. Fact-check every claim against the real code, show what was adopted and what was not, fix only verified real bugs and report misreadings as misreadings. No majority vote; ゆち gives the recommendation and its reason, and the final decision stays the user's.
 
 ## Verify the live baseline before you build
 
@@ -38,11 +37,13 @@
 
 ## Check the current screen and live CSS first
 
-- Follow the visual change gate in the Space 「開発の最重要ルール」 and `gorilla_ui_check` before implementing a visual change. Put current measured position and margins and an inventory of every related mechanism (animations, transitions, overlaps, parent margins) in the change note first, re-measure against those numbers before delivery, and stop tweaking to find the cause when the same spot is called misaligned twice.
+- Follow the visual change gate in [[10_スペース/開発の最重要ルール]] and [[30_自作スキル/gorilla_ui_check/SKILL]] before implementing a visual change. Put current measured position and margins and an inventory of every related mechanism (animations, transitions, overlaps, parent margins) in the change note first, re-measure against those numbers before delivery, and stop tweaking to find the cause when the same spot is called misaligned twice.
 
-- Build a mock, placement diagram or figure of an existing screen from the current live screen itself, never from memory or a simplified redraw. Open the live version in the state being judged, zero records for a first-run screen, and copy its cluster order, wording, and every field, button and label, showing each or marking it moved or removed and naming what a new element displaces. Check it against `~/AGENTS.md`, `gorilla_ui_check`, and the component it imitates, including chevron tier and position and the open-heading gold line and film staying on the heading only. A layout dropping or reordering clusters is not decision-ready. When the decision is about tapping, make it respond to that tap, or label it plainly as size-only and not tappable first.
+- Build a mock, placement diagram or figure of an existing screen from the current live screen itself, never from memory or a simplified redraw. Open the live version in the state being judged, zero records for a first-run screen, and copy its cluster order, wording, and every field, button and label, showing each or marking it moved or removed and naming what a new element displaces. Check it against [[20_運用ルール/AGENTS]], [[30_自作スキル/gorilla_ui_check/SKILL]], and the component it imitates, including chevron tier and position and the open-heading gold line and film staying on the heading only. A layout dropping or reordering clusters is not decision-ready. When the decision is about tapping, make it respond to that tap, or label it plainly as size-only and not tappable first.
 
 - For a new screen or a new side of the app that must match the existing app, inventory every shared element against its reference screen before the first delivery, not after device checks: frame mechanism and width, heading position and size, chevron presence, tier and right edge on every tappable row and select field, corner radius per element type (a top frame and an input or button can differ), button wording and colours, and tap feedback. Render the new screen beside the reference and check each inventoried element in place. (2026-12-30: the household side needed v571–v580 for this alignment, including 「シェブロンだけができてない」 after a chevron fix that missed a row).
+
+- Search the rendering layer for every user-visible word you change, list each place the old word appears, and verify the change against a screenshot of the rendered page, not only the judgement function or terms you already know.
 
 - Put the woff2 font files and bg.css into any working copy you measure in, and confirm through `document.fonts` that the real font has loaded before recording a position, margin, text or digit width; without them text measures wider and a fixed offset lands too far on the device. State viewport width and font state in the change note; numbers taken before it loaded are no measurement.
 
@@ -60,17 +61,19 @@
 
 - Render the changed page in the real browser before you claim two elements match, and zoom the screenshot to inspect all four corners and each edge of both elements side by side. Treat equal geometry or equal computed pixels as insufficient proof when the corners are clipped or one edge looks thinner, darker or brighter than the reference. For an overlay frame or spotlight, also render every state that shifts the layout, such as records present and absent, and confirm the whole frame stays inside the viewport for targets at the screen edges. When an element is added to or removed from a bar or row, render the new first and last elements selected too: edge styles (corner radius, selection line) move to them (v551: removing the save display gave the settings button the right-edge rounding and bent its selection line).
 
-- When the change touches a position-coded mark, a colour retirement or unification, an accordion or bottom sheet, timer digits, a toast or a keypad, open `~/workspace/custom-skills/iron_log_delivery/visual-and-interaction-details.md` with `muse.read` and follow the matching section.
+- When the change touches a position-coded mark, a colour retirement or unification, an accordion or bottom sheet, timer digits, a toast or a keypad, open [[30_自作スキル/iron_log_delivery/visual-and-interaction-details]] and follow the matching section.
 
-## Confirm scope and ambiguous wording before you build
+## Confirm scope, placement and ambiguous wording before you build
 
 - Build only the change the user approved, and build a rejected direction only after the user approves it again.
 
-- Keep Gorilla Fitness and Gorilla Household as separate apps inside the one app (2026-12-30): separate screens, data, roadmaps, about Spaces and guidance, with no household guidance in fitness screens or Spaces and none the other way; only the version number is unified across the whole app. A change on one side does not add pointers, entries or explanations to the other side unless the user asks. Button wording follows the standing mapping: 記録 for leaving an event, 保存 for confirming settings or edits, 追加 for adding a thing, with the entrance label matching the opened heading.
+- Keep Gorilla Fitness and Gorilla Household as separate apps inside the one app (2026-12-30): separate screens, data, explanations and guidance, with no household guidance in fitness screens or documents and none the other way; only the version number is unified across the whole app. A change on one side does not add pointers, entries or explanations to the other side unless the user asks. Button wording follows the standing mapping: 記録 for leaving an event, 保存 for confirming settings or edits, 追加 for adding a thing, with the entrance label matching the opened heading.
 
 - Keep cardio on its own page, unmerged with the workout record page, and add no timer auto-start that depends on saving, because the user saves only after all sets are done.
 
 - Put a feature's explanation, criteria and scores in the help of the page where it appears, not where a related explanation already lives, naming that page in note and diagnostics (v515 put the stagnation criteria in the wrong page's help, fixed v516). When the user says something is missing or disappeared, verify placement and cause first, from live code and, for a data condition, their actual records, before suggesting cache or presenting a fix note; a likely condition is a hypothesis, not a memo basis (v517 conclusion guess, corrected by the user's CSV).
+
+- When development rules or procedures are split or migrated across files, test findability before presenting the set. From each file the user would open first, search the everyday phrase they would use for each core procedure, such as 「バージョンを上げる」. If the procedure lives in another file, add a one-line signpost in the first file carrying that exact phrase and a link to the owning file, instead of duplicating the procedure or only explaining where it is after the user fails to find it (2027-01-01, brain stage 4: the version-up checklist lived in 02_開発引き継ぎ, the user searched the migrated rules file and could not find it, then approved adding the signpost line).
 
 - Ask one clear question before you build when a number, unit or interaction target is ambiguous, and offer a short direction choice first when a design change could go two ways, such as adding a frame or keeping cards plain.
 
@@ -83,6 +86,8 @@
 - Run a small logic check for calculations, dates and counts, including calendar-day counting for backup dates and rounding at the stated unit.
 
 - Search test.html for old literals when a spec changes a calculated value or a label.
+
+- Since v264 test.html carries EXPECTED_FILES (size + first 12 hex of SHA-256) for the main files (index.html, app-core.js, foods-data.js, the extras-*.js files (eight from the v445 split, plus extras-household.js since v569; extras.js itself deleted), theme.css, bg.css, sw.js) plus APP_VER matching the sw.js cache version. EVERY delivery updates entries for touched files and APP_VER and includes test.html, or a correct version fails the diagnostic. bg.css (about 1.9MB) is checked from device cache only; the rest are fetched and hashed.
 
 - Run the diagnostic page after a spec change and confirm the checks for the new value and wording pass; a delivery with a failing check is reported as failing, with the failure named, even when the same failure occurs on the live baseline. Report counts only from the execution output itself: read the actual pass and fail counts and every failing line, and check them against any summary line before reporting. If they disagree, report the failures and the disagreement, never an all-pass. A summary, a subagent report or a remembered count is not the run (2026-12-30, v556: all 312 reported passing while the run in the conversation showed ○326・×4 with failure lines). The same check applies to any test or audit count in a delivery report, including whether a failure also occurs on the live baseline before calling it pre-existing.
 
@@ -98,7 +103,7 @@
 
 ## Present the Git upload procedure with every delivery (rule added 2026-12-07 at the user's request)
 
-- With every iron-log delivery, present the upload procedure tailored to that delivery, not just the file names and versions. The user uploads from Android (Acode terminal) into the clone at ~/iron-log (TERMINAL PUBLIC in the editor's file view). The normal route since 2026-12-16 is the `~/deliver.sh` script installed on the phone; read the Space 「開発の最重要ルール」 before the delivery and follow it if its procedure text differs from this skill, because the Space is canonical.
+- With every iron-log delivery, present the upload procedure tailored to that delivery, not just the file names and versions. The user uploads from Android (Acode terminal) into the clone at ~/iron-log (TERMINAL PUBLIC in the editor's file view). The normal route since 2026-12-16 is the `~/deliver.sh` script installed on the phone; read [[10_スペース/開発の最重要ルール]] before the delivery and follow it if its procedure text differs from this skill, because that file is canonical.
 
 - Pack every delivered file (test.html included) flat into one zip and create a 1-hour temporary public link via Muse storage (`/opt/hatch/bin/remote-storage upload-file --path ~/workspace/<file> --ttl-hours 1`; one approval card; anyone with the link can open it until expiry, say so, reissue if it lapses). Pass `--ttl-hours 1` explicitly (default 48 hours) and check the returned expiry is about an hour out. Then give exactly one paste-now line (plus the deletion `rm` line below when a file is deleted) with the real link, version, summary and file names filled in: `bash ~/deliver.sh "<link>" "vXXX <summary>" <file1> <file2>`. The script pulls, downloads and unzips, shows `git status`, and stops: the user presses y only when only the delivered files changed, and only then does it add, commit and push. Enter aborts with no commit; extracted files stay until the next delivery overwrites them. After a push, verify live byte-for-byte (read-only). The push decision stays the user's.
 
@@ -106,15 +111,15 @@
 
 - When a delivery deletes a file, say so before the paste lines and name that one `deleted:` line as the correct status, the exception to the usual do-not-press-y on deleted. Give the `rm` line as its own paste first (zip extraction cannot delete), then the `deliver.sh` line including the deleted name so the deletion is staged, and verify after the push that it is gone from live. Any other deleted or extra file still means do not press y.
 
-- When `deliver.sh`, the link or wget fails, when duplicate download names appear, or when undoing a delivered version, open `~/workspace/custom-skills/iron_log_delivery/git-upload-fallbacks.md` with `muse.read` and follow it instead of improvising a route.
+- When `deliver.sh`, the link or wget fails, when duplicate download names appear, or when undoing a delivered version, open [[30_自作スキル/iron_log_delivery/git-upload-fallbacks]] and follow it instead of improvising a route.
 
 ## Reference
 
-- `~/workspace/iron-log-reference/extras-map.md`: extras-*.js の目次（セクション一覧・開始行・window公開一覧）。extras-*.js を変更する前に `muse.read` で開き、変更したら作り直す。
+- [[40_開発の実物/extras-map]]: extras-*.js の目次（セクション一覧・開始行・window公開一覧）。extras-*.js を変更する前に開き、変更したら作り直す。
 
-- `~/workspace/custom-skills/iron_log_delivery/visual-and-interaction-details.md`: position-coded marks, colour inventories, accordions, sheets, timer digits, toasts and keypads. Open it with `muse.read` when a change touches one of those.
+- [[30_自作スキル/iron_log_delivery/visual-and-interaction-details]]: position-coded marks, colour inventories, accordions, sheets, timer digits, toasts and keypads. Open it when a change touches one of those.
 
-- `~/workspace/custom-skills/iron_log_delivery/git-upload-fallbacks.md`: manual upload route, duplicate download names and undoing a version. Open it with `muse.read` only when the normal `deliver.sh` route fails or an undo is asked for.
+- [[30_自作スキル/iron_log_delivery/git-upload-fallbacks]]: manual upload route, duplicate download names and undoing a version. Open it only when the normal `deliver.sh` route fails or an undo is asked for.
 
 ## Available connectors
 

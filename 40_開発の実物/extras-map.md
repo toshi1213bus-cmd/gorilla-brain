@@ -1,10 +1,13 @@
 # extras 9ファイル 目次
 
-対象: アプリ v592（2027-01-01、Otherの日を出さない設定。納品準備済み・push前）。旧 extras.js は v445 で分割され、読み込み順は index.html の並びどおり。行番号は各ファイル内のもの。extras-*.js を変更したら、この目次は作り直す（生成元はセクション見出し `/* ===== ○○ ===== */`）。
+> これは頭脳が正本。
+> 最終更新：2027-01-02
 
-生成時の照合: 変更ファイルは test.html の EXPECTED_FILES（サイズ＋SHA-256先頭12桁）と一致を確認済み（自己診断327/327合格。Playwright Chromiumでローカル配信して実行）。
+対象: アプリ v593（2027-01-01、DATA改名とHELP独立。納品準備済み・push前）。旧 extras.js は v445 で分割され、読み込み順は index.html の並びどおり。行番号は各ファイル内のもの。extras-*.js を変更したら、この目次は作り直す（生成元はセクション見出し `/* ===== ○○ ===== */`）。
 
-## extras-common.js（654行 / 91,000バイト）
+生成時の照合: 変更ファイルは test.html の EXPECTED_FILES（サイズ＋SHA-256先頭12桁）と一致を確認済み（自己診断328/328合格。Playwright Chromiumでローカル配信して実行）。
+
+## extras-common.js（654行 / 91,018バイト）
 
 ### セクション一覧
 
@@ -19,7 +22,7 @@
 | 269 | 294 | HIITの種類の選択モーダル（日付シートの「HIIT追加」用。部位選択と同じ黒×金。タップで即追加して閉じる） |
 | 295 | 393 | チートデイ（v380）：日シート見出しのボタンで付け外しする。 |
 | 394 | 433 | データ使用量（「設定」タブ：約◯KB） |
-| 434 | 654 | ページ別ヘルプ（v350）：本文はここ1か所だけに持ち、各ページの「ヘルプ」と設定の目次が同じ showHelp を呼ぶ |
+| 434 | 654 | ページ別ヘルプ（v350）：本文はここ1か所だけに持ち、各ページの「ヘルプ」とヘルプ目次が同じ showHelp を呼ぶ |
 
 ### 外部公開（window.* への代入）
 
@@ -67,18 +70,18 @@
 | 1983 | window.consultPreviewDialog |
 | 2020 | window.openAiAnalysis |
 
-## extras-top.js（1,236行 / 84,314バイト）
+## extras-top.js（1,248行 / 85,217バイト）
 
 ### セクション一覧
 
 | 開始行 | 終了行 | 内容 |
 |---:|---:|---|
 | 1 | 3 | ファイルの頭書き |
-| 4 | 188 | トップページ（玄関）と共通ページ（設定／食事／種目の編集） |
-| 189 | 477 | スポットライト案内（v471）：トップ全部を暗転＋金枠で順に照らす。 |
-| 478 | 631 | 食事モード（トップのカロリー枠から入る。ホーム／食事／サプリの3タブ＋専用下バー） |
-| 632 | 1010 | 回復量詳細ページ（v443）：トップの回復量枠タップで開く全画面。見るだけ（導線なし）。 |
-| 1011 | 1236 | 微量栄養素ゲージ（v312。辞書の食品だけ反映、手入力は不明） |
+| 4 | 188 | トップページ（玄関）と共通ページ（データ／ヘルプ／食事／種目の編集） |
+| 189 | 489 | スポットライト案内（v471）：トップ全部を暗転＋金枠で順に照らす。 |
+| 490 | 643 | 食事モード（トップのカロリー枠から入る。ホーム／食事／サプリの3タブ＋専用下バー） |
+| 644 | 1022 | 回復量詳細ページ（v443）：トップの回復量枠タップで開く全画面。見るだけ（導線なし）。 |
+| 1023 | 1248 | 微量栄養素ゲージ（v312。辞書の食品だけ反映、手入力は不明） |
 
 ### 外部公開（window.* への代入）
 
@@ -91,23 +94,25 @@
 | 401 | window.navHome |
 | 403 | window.goCalendar |
 | 412 | window.gateGo |
-| 453 | window.enterFitness |
-| 464 | window.openAchievements |
-| 466 | window.openSetPage |
-| 475 | window.leaveSetPage |
-| 476 | window.openMealPage |
-| 477 | window.openSuppPage |
-| 487 | window.mealTab |
-| 588 | window.showRecoveryBasis |
-| 876 | window.recImgFail |
-| 902 | window.openRecPage |
-| 976 | window.mhWeekMove |
-| 977 | window.mhWeekToday |
-| 978 | window.mhWPrev |
-| 979 | window.mhWNext |
-| 980 | window.mhWSave |
-| 992 | window.mhWDel |
-| 1028 | window.miSetMode |
+| 454 | window.enterFitness |
+| 465 | window.openAchievements |
+| 467 | window.openSetPage |
+| 476 | window.leaveSetPage |
+| 478 | window.openHelpPage |
+| 487 | window.leaveHelpPage |
+| 488 | window.openMealPage |
+| 489 | window.openSuppPage |
+| 499 | window.mealTab |
+| 600 | window.showRecoveryBasis |
+| 888 | window.recImgFail |
+| 914 | window.openRecPage |
+| 988 | window.mhWeekMove |
+| 989 | window.mhWeekToday |
+| 990 | window.mhWPrev |
+| 991 | window.mhWNext |
+| 992 | window.mhWSave |
+| 1004 | window.mhWDel |
+| 1040 | window.miSetMode |
 
 ## extras-meal.js（2,472行 / 163,454バイト）
 
@@ -288,7 +293,7 @@
 | 1171 | window.menuAddExercise |
 | 1177 | window.tplSelect |
 
-## extras-home.js（1,277行 / 87,757バイト）
+## extras-home.js（1,278行 / 87,874バイト）
 
 ### セクション一覧
 
@@ -299,11 +304,11 @@
 | 40 | 60 | アップ（ホームの1番上の種目の過去最大重量から 30%・60%・80% をフォームへセット） |
 | 61 | 176 | 完遂バッジ（朱印）はトップの「今日の部位」へ移動した（renderTop の TT_MEDAL_HTML） |
 | 177 | 273 | 種目の編集（画面全体。保存まで確定しない。戻る操作＝キャンセル） |
-| 274 | 447 | 画面の重なり防止（メニュー編集／日付シート）と履歴スタックの同期 |
-| 448 | 570 | カレンダー（編集・分析/設定タブの一番上。記録の編集・削除はここから開く日付シートに一本化） |
-| 571 | 860 | 日付タップ：ボトムシート |
-| 861 | 947 | 種目別の詳細ページ（ホームの種目行を開いて「詳細」→ 独立した全画面。右上の金の「✕」／戻る操作／余白タップで閉じる） |
-| 948 | 1277 | 種目名の変更・統合（詳細ページの「名前変更」から） |
+| 274 | 448 | 画面の重なり防止（メニュー編集／日付シート）と履歴スタックの同期 |
+| 449 | 571 | カレンダー（編集・分析/設定タブの一番上。記録の編集・削除はここから開く日付シートに一本化） |
+| 572 | 861 | 日付タップ：ボトムシート |
+| 862 | 948 | 種目別の詳細ページ（ホームの種目行を開いて「詳細」→ 独立した全画面。右上の金の「✕」／戻る操作／余白タップで閉じる） |
+| 949 | 1278 | 種目名の変更・統合（詳細ページの「名前変更」から） |
 
 ### 外部公開（window.* への代入）
 
@@ -312,21 +317,21 @@
 | 6 | window.homeFill |
 | 28 | window.homeContinue |
 | 51 | window.homeWarmup |
-| 418 | window.toggleOtherHide |
-| 459 | window.calToggle |
-| 467 | window.calShift |
-| 752 | window.sheetDelHiit |
-| 768 | window.toggleMealAccordion |
-| 774 | window.toggleSuppAccordion |
-| 781 | window.sheetMealEdit |
-| 788 | window.sheetSuppEdit |
-| 795 | window.sheetDelSuppEntry |
-| 817 | window.sheetDelMealEntry |
-| 838 | window.sheetEdit |
-| 844 | window.__sheetEditTop |
-| 852 | window.__sheetEditTop |
+| 419 | window.toggleOtherHide |
+| 460 | window.calToggle |
+| 468 | window.calShift |
+| 753 | window.sheetDelHiit |
+| 769 | window.toggleMealAccordion |
+| 775 | window.toggleSuppAccordion |
+| 782 | window.sheetMealEdit |
+| 789 | window.sheetSuppEdit |
+| 796 | window.sheetDelSuppEntry |
+| 818 | window.sheetDelMealEntry |
+| 839 | window.sheetEdit |
+| 845 | window.__sheetEditTop |
+| 853 | window.__sheetEditTop |
 
-## extras-body.js（1,222行 / 86,274バイト）
+## extras-body.js（1,222行 / 86,289バイト）
 
 ### セクション一覧
 
@@ -339,7 +344,7 @@
 | 123 | 282 | kcal調整の材料と有効な調整幅（v517）：調整幅の計算はここに一本化する。 |
 | 283 | 450 | 実TDEE逆算（v304、v367で全件方式へ、v384で途切れ表示と区切り直し、v505で計算見直し）： |
 | 451 | 806 | 自動目標の計算・ペース予測・停滞の説明（v369、v470で自動化）： |
-| 807 | 931 | グラフ詳細ページ（v427、ロードマップ8位）：トップの体重・摂取kcal推移枠タップで開く全画面。 |
+| 807 | 931 | グラフ詳細ページ（v427）：トップの体重・摂取kcal推移枠タップで開く全画面。 |
 | 932 | 1219 | 自動補正（第2弾）：体重の週平均の動きが目標の想定とずれたら、目標カロリーを少しずつ寄せる。 |
 | 1220 | 1222 | テスト用窓口（test.html 専用。通常の画面からは使われない） |
 

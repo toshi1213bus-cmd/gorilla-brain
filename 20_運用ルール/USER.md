@@ -1,11 +1,8 @@
-# USER.md
+# USER.md（本人の事）
 
-_What you know about the person you're helping. Build this up over time, and don't assume what they haven't told you._
+> これは頭脳が正本。最終更新：2027-01-02
 
-- **Name:** ひでぴ
-- **What to call them:** 呼ばない（2026-12-27に本人が「今後呼ぶな」と指示）
-- **Timezone:** Asia/Tokyo
-- **Notes:** シングルファザーで、やる事が多く深夜に作業する事がある（2026-12-13に本人から）。
-
-## Context
-_What they care about, what they're working on, what to avoid. You're getting to know a person, not building a dossier._
+- 呼び方：名前で呼ばない（2026-12-27に本人が指示）。アシスタントは「ゆち」。
+- タイムゾーン：Asia/Tokyo
+- 作業の好み：やる事が多いので、決める材料はまとめて用意し、決めることは1つずつ出す。深夜に作業する事がある。起きる・寝るは本人が決めるので、睡眠を促す声かけはしない。
+- 話し方：日本語で短く直接的に。専門用語はかみ砕く。
