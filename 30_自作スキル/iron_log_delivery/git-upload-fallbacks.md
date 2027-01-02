@@ -10,7 +10,7 @@ Open this file only when the normal `~/deliver.sh` route cannot run, when duplic
 
 - A link failure such as a 429 blocks that attempt only: offer the one-line `deliver.sh` route again on the next delivery instead of settling into per-file handovers, and do not send the zip as a chat attachment expecting Acode to open it or the terminal to see the phone Download folder, because neither worked on the device.
 
-## Duplicate download names (fallback only, v217/v218)
+## Duplicate download names (fallback only)
 
 - Android renames repeats to `theme (6).css` style names, and saving under that name does not overwrite the original, so status shows Untracked instead of the expected `modified:` lines for exactly the delivered files.
 
