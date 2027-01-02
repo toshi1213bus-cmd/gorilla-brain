@@ -1,6 +1,6 @@
 // ゴリラ頭脳 service worker
 // 頭脳を更新したら CACHE の版数を必ず変える。変えないと古い画面が残る。
-const CACHE = "gorilla-brain-v9";
+const CACHE = "gorilla-brain-v10";
 const ASSETS = [
   "./",
   "./index.html",
