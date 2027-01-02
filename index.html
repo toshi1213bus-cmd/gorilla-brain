@@ -252,7 +252,7 @@ const PRESETS={
 function showBundle(){
   if(current)history.push(current);current=null;renderToc();
   const main=document.getElementById("main");
-  let html='<div class="panel"><h2>束メーカー</h2><p>他AIへ渡す束を作ります。リポジトリを読めるAIには束は不要で、読めないAIへ貼る時の補助です。</p>'
+  let html='<div class="panel"><h2>束メーカー</h2><p>他AIへ渡す束を作ります。リポジトリを読めるAIには束は不要で、読めないAIへファイルで渡す・貼る時の補助です。全部だと貼り付けで切れる事があるので、ファイル保存が確実です。</p>'
     +'<div class="warn">公開前提の頭脳。個人情報・金額・認証情報は入れない</div>'
     +'<div class="preset">'
     +'<button class="hbtn" data-preset="all">全部'+FILES.length+'ファイル</button>'
@@ -264,7 +264,7 @@ function showBundle(){
     if(f.cat!==lastCat){html+='<div class="toc-group">'+catLabel(f.cat)+"</div>";lastCat=f.cat;}
     html+='<label class="bundle-item"><input type="checkbox" data-path="'+esc(f.path)+'"><span><span class="bp">'+esc(f.path)+'</span><br><span class="bc">'+f.text.length.toLocaleString()+"文字</span></span></label>";
   });
-  html+='<div id="bundlebar"><span id="bundlesum">0ファイル・0文字</span><button class="copybtn" id="copybtn">束をコピー</button><span id="copymsg"></span></div><div id="fallbackbox"></div></div>';
+  html+='<div id="bundlebar"><span id="bundlesum">0ファイル・0文字</span><button class="copybtn" id="dlbtn">ファイルで保存</button><button class="hbtn" id="copybtn">束をコピー</button><span id="copymsg"></span></div><div id="fallbackbox"></div></div>';
   main.innerHTML=html;
   const boxes=()=>[...main.querySelectorAll('input[type=checkbox]')];
   const update=()=>{
@@ -277,11 +277,28 @@ function showBundle(){
     const set=new Set(PRESETS[btn.dataset.preset]());
     boxes().forEach(b=>b.checked=set.has(b.dataset.path));update();
   });
-  document.getElementById("copybtn").onclick=async()=>{
+  const bundleText=()=>{
     const sel=boxes().filter(b=>b.checked).map(b=>byPath[b.dataset.path]);
+    return sel.length?sel.map(f=>"===== "+f.path+" =====\n"+f.text).join("\n\n"):null;
+  };
+  document.getElementById("dlbtn").onclick=()=>{
     const msg=document.getElementById("copymsg");
-    if(!sel.length){msg.textContent="ファイルを選んでください";return;}
-    const text=sel.map(f=>"===== "+f.path+" =====\n"+f.text).join("\n\n");
+    const text=bundleText();
+    if(!text){msg.textContent="ファイルを選んでください";return;}
+    const blob=new Blob([text],{type:"text/markdown;charset=utf-8"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    const d=new Date(),pad=n=>String(n).padStart(2,"0");
+    a.href=url;
+    a.download="gorilla-brain-bundle-"+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+".md";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    msg.textContent="ファイルで保存しました";
+  };
+  document.getElementById("copybtn").onclick=async()=>{
+    const msg=document.getElementById("copymsg");
+    const text=bundleText();
+    if(!text){msg.textContent="ファイルを選んでください";return;}
     try{
       await navigator.clipboard.writeText(text);
       msg.textContent="コピーできました";
