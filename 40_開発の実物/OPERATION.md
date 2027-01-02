@@ -74,7 +74,7 @@
 ### 手動リレー席：Claude／Copilot／AI Studio
 - Claude、Copilot、AI Studioは自動席ではなく、本人が中継する手動リレーの形で使う。ゆちが指示文をコピー可能な形で出し、本人が貼って、返ってきた回答をゆちが実コード・実物で照合する。
 - 半自動運用は廃止済みで、再提案しない。無料モデルのみ・利用制限がかかったら使わない・使えなかったら報告する、という線引きは手動リレー席にも同じくかかる。
-- 頭脳とアプリはどちらも公開リポジトリなので、ウェブを読めるAIにはURLを渡して直接読ませるのが理想形。頭脳：https://github.com/toshi1213bus-cmd/gorilla-brain （閲覧アプリ https://toshi1213bus-cmd.github.io/gorilla-brain/ ）、アプリ：https://github.com/toshi1213bus-cmd/iron-log （公開先 https://toshi1213bus-cmd.github.io/iron-log/ ）。読めないAIには束メーカーの束を貼る。自動席ではGeminiだけが読める（URL contextが無料枠で無料、2027-01-02に公式料金表で確認し実測済み。接続はgemini.pyの--url）。Groqの検索ツールは無料確認が取れていないので使わず、コード抜粋を送る。URLを渡したら、最初に現在地のバージョンと未確認事項を言わせて読めたか確かめる。
+- 頭脳とアプリはどちらも公開リポジトリなので、ウェブを読めるAIにはURLを渡して直接読ませるのが理想形。頭脳：https://github.com/toshi1213bus-cmd/gorilla-brain （閲覧アプリ https://toshi1213bus-cmd.github.io/gorilla-brain/ ）、アプリ：https://github.com/toshi1213bus-cmd/iron-log （公開先 https://toshi1213bus-cmd.github.io/iron-log/ ）。読めないAIには束メーカーで束をファイル保存して渡す（全部入りは貼り付けだと切れる事がある。2027-01-02にファイル保存を追加し、ChatGPTへ渡して読める事を確認済み）。自動席ではGeminiだけが読める（URL contextが無料枠で無料、2027-01-02に公式料金表で確認し実測済み。接続はgemini.pyの--url）。Groqの検索ツールは無料確認が取れていないので使わず、コード抜粋を送る。URLを渡したら、最初に現在地のバージョンと未確認事項を言わせて読めたか確かめる。
 
 ## 3. 呼び出し条件
 
